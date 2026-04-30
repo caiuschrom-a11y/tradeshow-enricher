@@ -1,0 +1,14 @@
+[project]
+name = "tradeshow-enricher"
+version = "0.1.0"
+description = "Trade-show / conference attendee list enricher. Take a CSV of attendees → enrich w/ company size, role, recent news, fit-score. $1-3/lead at scale."
+requires-python = ">=3.11"
+dependencies = ["openai>=1.55.0", "click>=8.1.0", "httpx>=0.27.0", "selectolax>=0.3.27", "pydantic>=2.9.0", "tenacity>=9.0.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+tradeshow = "src.cli:cli"
